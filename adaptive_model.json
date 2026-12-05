@@ -1,0 +1,17 @@
+{
+  "adaptive_model": {
+    "effective_focus_duration_mins": 34,
+    "procrastination_patterns": [
+      "Heavy lecture days",
+      "Difficult topic: Math"
+    ],
+    "task_delay_factor": 1.19,
+    "learning_rate_velocity": 0.4,
+    "current_system_mode": "PREEMPTIVE_RESTRUCTURE"
+  },
+  "last_measure": {
+    "date": "2026-12-05T19:14",
+    "risk_score": 0.78,
+    "mean_latest_score": 50
+  }
+}

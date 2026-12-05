@@ -1,0 +1,144 @@
+[
+  {
+    "timestamp": "2026-10-19T09:00",
+    "source": "planning",
+    "type": "block_cut_short",
+    "topic": "Math",
+    "day_type": "heavy_lecture",
+    "planned_mins": 45,
+    "actual_focus_mins": 22
+  },
+  {
+    "timestamp": "2026-10-19T14:00",
+    "source": "planning",
+    "type": "block_missed",
+    "topic": "Math",
+    "day_type": "heavy_lecture",
+    "planned_mins": 45
+  },
+  {
+    "timestamp": "2026-10-19T21:00",
+    "source": "coach",
+    "type": "reflection",
+    "energy": 2,
+    "procrastination_risk": 0.7
+  },
+  {
+    "timestamp": "2026-10-19T20:00",
+    "source": "assessment",
+    "type": "quiz_result",
+    "topic": "Automata",
+    "score_pct": 70,
+    "failed_concepts": []
+  },
+  {
+    "timestamp": "2026-10-20T09:00",
+    "source": "planning",
+    "type": "block_cut_short",
+    "topic": "Automata",
+    "day_type": "heavy_lecture",
+    "planned_mins": 45,
+    "actual_focus_mins": 25
+  },
+  {
+    "timestamp": "2026-10-20T16:00",
+    "source": "planning",
+    "type": "task_completed",
+    "topic": "Automata",
+    "day_type": "heavy_lecture",
+    "planned_mins": 60,
+    "actual_mins": 90
+  },
+  {
+    "timestamp": "2026-10-20T21:00",
+    "source": "coach",
+    "type": "reflection",
+    "energy": 2,
+    "procrastination_risk": 0.65
+  },
+  {
+    "timestamp": "2026-10-21T10:00",
+    "source": "planning",
+    "type": "block_cut_short",
+    "topic": "Trend AI",
+    "day_type": "light",
+    "planned_mins": 45,
+    "actual_focus_mins": 30
+  },
+  {
+    "timestamp": "2026-10-21T15:00",
+    "source": "planning",
+    "type": "task_completed",
+    "topic": "Trend AI",
+    "day_type": "light",
+    "planned_mins": 30,
+    "actual_mins": 38
+  },
+  {
+    "timestamp": "2026-10-21T17:00",
+    "source": "tutor",
+    "type": "topic_completed",
+    "topic": "Trend AI"
+  },
+  {
+    "timestamp": "2026-10-21T20:00",
+    "source": "assessment",
+    "type": "quiz_result",
+    "topic": "Automata",
+    "score_pct": 50,
+    "failed_concepts": [
+      "DFA minimization",
+      "Pumping lemma"
+    ]
+  },
+  {
+    "timestamp": "2026-10-21T21:00",
+    "source": "coach",
+    "type": "reflection",
+    "energy": 3,
+    "procrastination_risk": 0.9
+  },
+  {
+    "timestamp": "2026-10-22T09:00",
+    "source": "planning",
+    "type": "block_cut_short",
+    "topic": "Math",
+    "day_type": "heavy_lecture",
+    "planned_mins": 45,
+    "actual_focus_mins": 18
+  },
+  {
+    "timestamp": "2026-10-22T14:00",
+    "source": "planning",
+    "type": "block_missed",
+    "topic": "Math",
+    "day_type": "heavy_lecture",
+    "planned_mins": 45
+  },
+  {
+    "timestamp": "2026-10-22T21:00",
+    "source": "coach",
+    "type": "reflection",
+    "energy": 2,
+    "procrastination_risk": 0.75
+  },
+  {
+    "timestamp": "2026-10-24T00:00",
+    "source": "planning",
+    "type": "upcoming_load",
+    "lecture_hours": 6
+  },
+  {
+    "timestamp": "2026-10-25T00:00",
+    "source": "planning",
+    "type": "upcoming_load",
+    "lecture_hours": 2
+  },
+  {
+    "timestamp": "2026-10-26T00:00",
+    "source": "planning",
+    "type": "upcoming_load",
+    "lecture_hours": 5,
+    "exam": "Automata"
+  }
+]
