@@ -57,3 +57,16 @@ def test_cut_short_block_is_not_counted_as_fully_missed():
     assert metrics["total_blocks"] == 1
     assert metrics["missed_blocks"] == 0
     assert metrics["focus_samples"] == [15]
+
+
+def test_adaptive_focus_duration_uses_observed_short_sessions():
+    metrics = observe([
+        {"event_id": f"s{i}", "timestamp": f"2026-10-{20+i:02d}T09:00:00+00:00",
+         "source": "planning", "type": "block_cut_short",
+         "planned_mins": 45, "actual_focus_mins": actual}
+        for i, actual in enumerate([20, 25, 30], start=1)
+    ])
+    model, block = adapt({}, metrics, {"predictions": [], "consecutive_risk_days": 0, "risk_score": 0.0})
+    assert model["effective_focus_duration_mins"] == 40
+    assert model["recommended_focus_range_mins"]["ideal"] == 40
+    assert block == 40

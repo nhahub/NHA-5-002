@@ -566,7 +566,7 @@ def update_task_status(task_id: str, update: TaskStatusUpdateIn):
 
 @router.post("/tasks/{task_id}/session")
 def record_focus_session(task_id: str, session: FocusSessionIn):
-    """Record one completed focus block while keeping its parent task open."""
+    """Record an actual focus block, including shorter sessions, without closing the task."""
     task = next((item for item in db.get_tasks() if item.get("task_id") == task_id), None)
     if not task:
         raise HTTPException(status_code=404, detail="Task not found")
@@ -574,15 +574,17 @@ def record_focus_session(task_id: str, session: FocusSessionIn):
         raise HTTPException(status_code=409, detail="المهمة لم تعد مفتوحة لتسجيل جلسة جديدة.")
     task["actual_mins"] = int(task.get("actual_mins", 0)) + session.actual_mins
     task["remaining_mins"] = max(5, int(task.get("estimated_mins", 30)) - task["actual_mins"])
-    task["last_session_status"] = "completed"
+    completion_ratio = session.actual_mins / max(1, session.planned_mins)
+    event_type = "block_completed" if completion_ratio >= 0.75 else "block_cut_short"
+    task["last_session_status"] = "completed" if event_type == "block_completed" else "cut_short"
     db.save_tasks(db.get_tasks())
     loop = core_orchestrator.trigger_behavior_event(
-        event_type="block_completed", source="Personal Planning Agent",
-        payload={"task_id": task_id, "status": "session_completed",
+        event_type=event_type, source="Personal Planning Agent",
+        payload={"task_id": task_id, "status": "session_completed" if event_type == "block_completed" else "session_cut_short",
                  "planned_mins": session.planned_mins, "actual_focus_mins": session.actual_mins,
                  "topic": task.get("topic_ref"), "category": task.get("category", "study"),
                  "day_type": "normal"},
-        auto_adapt=False,
+        auto_adapt=True,
     )
     plan = _refresh_user_plan(datetime.now(ZoneInfo("Africa/Cairo")).date().isoformat())
     return {"status": "success", "task": task, "closed_loop": loop, "plan": plan}

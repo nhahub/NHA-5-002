@@ -111,6 +111,9 @@ class PlannerAgent:
 
         # Build AdaptiveModelContext
         availability = f"{day_start}-{day_end}" if day_start and day_end else None
+        system_mode = adaptive_model.get("current_system_mode", "NORMAL")
+        if system_mode not in {"NORMAL", "MONITOR", "PREEMPTIVE_RESTRUCTURE", "REMEDIAL_FOCUS"}:
+            system_mode = "NORMAL"
         model_ctx = AdaptiveModelContext(
             peak_productivity_window=adaptive_model.get("peak_productivity_window") or availability,
             secondary_productivity_window=adaptive_model.get("secondary_productivity_window") or availability,
@@ -119,7 +122,7 @@ class PlannerAgent:
             effective_focus_duration_mins=int(adaptive_model.get("effective_focus_duration_mins", 45)),
             avg_task_completion_ratio=float(adaptive_model.get("avg_task_completion_ratio", 0.75)),
             task_delay_factor=float(adaptive_model.get("task_delay_factor", 1.0)),
-            current_system_mode=adaptive_model.get("current_system_mode", "NORMAL"),
+            current_system_mode=system_mode,
         )
 
         req = ScheduleRequest(

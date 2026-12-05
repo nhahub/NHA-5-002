@@ -47,6 +47,8 @@ class Database:
             },
             "adaptive_model": {
                 "effective_focus_duration_mins": 35,
+                "recommended_focus_range_mins": {"min": 30, "ideal": 35, "max": 45},
+                "avg_focus_completion_ratio": None,
                 "focus_sessions_count": 0,
                 "latest_energy_level": None,
                 "peak_productivity_window": "",

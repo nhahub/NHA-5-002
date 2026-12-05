@@ -23,11 +23,11 @@ Collect Behavior ➔ Understand User ➔ Predict Problems ➔ Adapt Strategy ➔
 
 | # | Agent Name | Directory | Primary Role & Core Contribution |
 |---|---|---|---|
-| **1** | **Generative Learning Model / AI Tutor** | `ai_depi/` | RAG over course materials (`material/*.pdf`), grounded study chat with page citations, personalized explanations adapted to knowledge level, summaries, and active recall flashcards. |
-| **2** | **Assessment Agent** | `Abdelrahman_quiz_agent` | Productionized from Abdelrahman's notebooks. Designs diagnostic exams, evaluates answers, classifies errors (Conceptual Gap, Application Error, Factual Slip), isolates weak concepts, and immediately feeds results into the Personal Model. |
-| **3** | **Personal Planning Agent** | `personal-planning-agent-main/` | 5-step deterministic schedule optimization, fitting tasks into peak cognitive windows (`09:00-11:00`), fatigue buffers, attention-span task deconstruction, and execution telemetry. |
-| **4** | **Goal & Life Coach Agent** | `Goal-Life-Coach-Agent-main/` | Decomposes long-term goals into SMART milestones, tracks daily reflections (mood & energy), calculates burnout risk, manages habit streaks with streak freeze protection (shields) and the comeback halving rule. |
-| **5** | **Adaptive Manager Agent** *(Orchestrator & USP)* | `adaptive-manager-agent/` | **The central orchestrator.** Owns the Personal Adaptive Model (`adaptive_model`), runs the Struggle Predictor (Task-miss risk, Topic-struggle risk, Overload risk), switches system strategy modes, and issues multi-agent preemptive interventions. |
+| **1** | **Generative Learning Model / AI Tutor** | `ai_depi/` | Grounded explanations, summaries, flashcards, citations, and hybrid retrieval from the user's uploaded course files only. |
+| **2** | **Assessment Agent** | `Abdelrahman_quiz_agent.ipynb` | Groq-backed MCQs from the user's selected uploaded lecture, immediate feedback, grading, and weak-topic reporting. |
+| **3** | **Personal Planning Agent** | `personal-planning-agent-main/` | Native deterministic schedule optimizer, attention-span task splitting, and schedule telemetry. Gemini is used for task deconstruction when configured. |
+| **4** | **Goal & Life Coach Agent** | `Goal-Life-Coach-Agent-main/` | Structured goal decomposition, reflection analysis, deterministic wellbeing scores, gamification, and accountability responses. |
+| **5** | **Adaptive Manager Agent** *(Orchestrator & USP)* | `adaptive-manager-agent/` | Learns from recorded behavior, predicts friction, updates the personal model, and coordinates planner, assessment, and coach interventions. |
 
 ---
 
@@ -48,16 +48,7 @@ python run.py
 
 ## 🖥️ Web Frontend Architecture ("فرونت لذيذ كده وتظهر عليه النتائج")
 
-Built following the exact design specifications from Section 13 of the project documentation:
-- **Design Language:** Calm, premium dark interface (Obsidian slate `#0a0d14` / `#111726`), Electric Violet accents (`#6366f1` / `#8b5cf6`), glassmorphism, responsive layout, and Lucide icons.
-- **7 Dedicated Hubs:**
-  1. **Dashboard:** Today's agenda, priority tasks, live streak with freeze shields, and real-time AI struggle predictions.
-  2. **My Adaptive Model (USP Hub):** Visual gauges for Peak Productivity Window, Effective Focus Duration, Task Delay Factor, Learning Velocity, Burnout Risk, Procrastination Triggers, Topic Mastery, and transparent parameter calibration.
-  3. **Smart Planner & Calendar:** University fixed lectures timetable side-by-side with AI study blocks, 1-click schedule optimization, attention-span task splitting, and status toggles.
-  4. **AI Study Room (ai_depi):** Course material selector (`Automata 1.pdf`, `Trend AI 1.pdf`), grounded RAG chat with page citations, level-tailored explanations, interactive flip flashcards, and lecture summaries.
-  5. **Diagnostic Assessment Center (Abdelrahman Quiz Agent):** Dynamic quiz generator from lecture PDFs, interactive question cards, real-time grading, error classification, and 1-click sync with the Adaptive Model.
-  6. **Goals & Accountability (Goal & Life Coach):** SMART milestone roadmaps, daily evening reflection check-in modal (mood & energy slider), habit check-ins, and milestone achievement badges.
-  7. **Interactive Simulation Lab:** Pre-configured persona scenarios to demonstrate the closed-loop adapting live for evaluations and presentations.
+The frontend provides the user's study workspace, planning, goals, assessments, and adaptive profile. First launch starts empty: the user creates their own subjects, uploads their own materials, and adds schedule, tasks, and goals. AI features use those inputs and report when provider setup is missing; the UI does not rely on bundled student/demo records.
 
 ---
 
@@ -71,13 +62,13 @@ Road Masr proj/
 │   │   ├── database.py               # Unified persistent JSON/SQLite storage
 │   │   ├── core_loop.py              # Closed-Loop Multi-Agent Orchestrator
 │   │   ├── agents/
-│   │   │   ├── tutor_agent.py        # Agent 1 (ai_depi RAG Tutor & Content Generator)
+│   │   │   ├── learning_agent.py     # Agent 1 (ai_depi RAG adapter; user uploads only)
 │   │   │   ├── quiz_agent.py         # Agent 2 (Abdelrahman Quiz Agent Pipeline)
 │   │   │   ├── planner.py            # Agent 3 (Personal Planning 5-Step Optimizer)
 │   │   │   ├── goal_coach.py         # Agent 4 (Goal & Life Coach & Gamification)
 │   │   │   └── adaptive_manager.py   # Agent 5 (Adaptive Manager & Struggle Predictor)
 │   │   ├── routers/
-│   │   │   ├── adaptive.py           # Personal Model, Predictions & Simulation endpoints
+│   │   │   ├── adaptive.py           # Personal Model, Predictions & behavior-event endpoints
 │   │   │   ├── planning.py           # Calendar, Optimizer, Tasks & Deconstruction
 │   │   │   ├── goals.py              # Goals, Milestones, Reflections & Gamification
 │   │   │   ├── assessment.py         # Diagnostic quizzes, evaluation & error analysis
@@ -87,19 +78,13 @@ Road Masr proj/
 │   ├── index.html                    # Single Page Application (Calm dark theme)
 │   ├── css/style.css                 # Glassmorphic responsive dark theme
 │   └── js/app.js                     # State management, API client & reactive views
-├── material/                         # Course documents (Automata & Trend AI PDFs)
-├── data/state_store.json             # Persistent state storage (User, Model, Tasks, Quizzes)
+├── data/uploads/                     # User-uploaded course materials used by RAG and quizzes
+├── data/state_store.json             # Persistent user state (starts without bundled demo content)
 └── run.py                            # Unified application runner
 ```
 
 ---
 
-## 🔒 Optional API Keys & Offline Mode
-The entire platform is built with **zero-key offline resilience**:
-- All 5 agents operate seamlessly with deterministic algorithms, curated course question banks, document parsers, and local heuristics.
-- To enable live cloud LLMs (Groq, Gemini, or OpenAI), simply create a `.env` file or export your API key:
-  ```env
-  GROQ_API_KEY=your_groq_api_key_here
-  GEMINI_API_KEY=your_gemini_api_key_here
-  OPENAI_API_KEY=your_openai_api_key_here
-  ```
+## AI runtime setup
+
+Install the combined runtime requirements with `python -m pip install -r requirements.txt`, copy `.env.example` to `.env`, and configure the provider keys and Ollama model listed in [AI_AGENTS_SETUP.md](AI_AGENTS_SETUP.md). The dashboard and `GET /api/agents/status` show missing keys, runtime services, and user inputs. Generated study material is not available until an LLM provider is configured; tests/demo fallbacks are not presented as real AI output.
